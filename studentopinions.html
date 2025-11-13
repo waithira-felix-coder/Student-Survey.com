@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confidential Student Feedback Survey</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px 10px;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      font-size: 1.8em;
+    }
+
+    p {
+      color: #555;
+      font-size: 0.95em;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .question {
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    button {
+      background: #4a90e2;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 25px;
+      font-size: 1em;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto;
+    }
+
+    button:hover {
+      background: #357ABD;
+    }
+
+    .success-message {
+      display: none;
+      background: #e8f5e9;
+      border-left: 4px solid #4caf50;
+      padding: 15px;
+      color: #2e7d32;
+      margin-top: 20px;
+      border-radius: 6px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h1>Confidential Student Feedback Survey</h1>
+    <p>Your honest feedback helps us improve teaching and student engagement. No names or emails required — all responses are anonymous.</p>
+
+  <form id="feedbackForm">
+      <!-- Q1 -->
+      <div class="question">
+        <label for="content_delivery">1. How would you rate your lecturer’s way of delivering content?</label>
+        <select id="content_delivery" name="content_delivery" required>
+          <option value="">-- Choose an option --</option>
+          <option value="Excellent">Excellent</option>
+          <option value="Good">Good</option>
+          <option value="Fair">Fair</option>
+          <option value="Poor">Poor</option>
+        </select>
+      </div>
+
+      <!-- Q2 -->
+      <div class="question">
+        <label for="relationship">2. How is your overall relationship with your lecturers?</label>
+        <select id="relationship" name="relationship" required>
+          <option value="">-- Choose an option --</option>
+          <option value="Very Supportive">Very Supportive</option>
+          <option value="Good">Good</option>
+          <option value="Average">Average</option>
+          <option value="Distant">Distant</option>
+        </select>
+      </div>
+
+      <!-- Q3 -->
+      <div class="question">
+        <label for="approachability">3. Are lecturers approachable and willing to help when you need clarification?</label>
+        <select id="approachability" name="approachability" required>
+          <option value="">-- Choose an option --</option>
+          <option value="Always">Always</option>
+          <option value="Most of the time">Most of the time</option>
+          <option value="Sometimes">Sometimes</option>
+          <option value="Rarely">Rarely</option>
+        </select>
+      </div>
+
+      <!-- Q4 -->
+      <div class="question">
+        <label for="teaching_improvements">4. What changes or improvements would you suggest on teaching or course delivery?</label>
+        <textarea id="teaching_improvements" name="teaching_improvements" placeholder="Write your suggestions here..." required></textarea>
+      </div>
+
+      <!-- Q5 -->
+      <div class="question">
+        <label for="rep_performance">5. Is the class representative helpful and performing duties effectively?</label>
+        <select id="rep_performance" name="rep_performance" required>
+          <option value="">-- Choose an option --</option>
+          <option value="Excellent">Yes, doing an excellent job</option>
+          <option value="Fair">Doing fairly well</option>
+          <option value="Needs improvement">Needs improvement</option>
+          <option value="Not performing">Not performing duties</option>
+        </select>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question">
+        <label for="rep_improvement">6. What should the class representative improve on?</label>
+        <textarea id="rep_improvement" name="rep_improvement" placeholder="Your suggestions..." required></textarea>
+      </div>
+
+      <!-- Q7 -->
+      <div class="question">
+        <label for="student_expectations">7. What do you personally expect to achieve by the end of this semester?</label>
+        <textarea id="student_expectations" name="student_expectations" placeholder="Your expectations..." required></textarea>
+      </div>
+
+      <button type="submit">Submit Feedback</button>
+
+      <div class="success-message" id="successMessage" role="status" aria-live="polite">
+        ✅ Thank you for your valuable feedback! Your responses have been recorded anonymously.
+      </div>
+    </form>
+  </div>
+
+  <script>
+   // const scriptURL = "https://script.google.com/macros/s/AKfycbyxX3UnE4rthWOSfNs7joIhfq3eXIpm6P4VhMLzb8dBOFMh-XhgcE589kRoEiupHeVI/exec"; // Replace with your deployed Apps Script link
+
+    const scriptURL ="https://script.google.com/macros/s/AKfycbwZp0qWfk8YwWZlVb8TKeYkARNbCyZf9rqouefPhpjzJUViPMbA9zfftnVaGcgR3l06/exec" //Replace with your deployed Apps Script link
+    
+    const form = document.getElementById('feedbackForm');
+    const successMessage = document.getElementById('successMessage');
+    const submitButton = form.querySelector('button[type="submit"]');
+
+    function showSuccess() {
+      successMessage.style.display = 'block';
+      // move focus to success message for screen reader users
+      successMessage.focus?.();
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      if (!scriptURL || scriptURL.includes('YOUR_GOOGLE_SCRIPT_URL_HERE')) {
+        alert('Please set the scriptURL variable to your backend endpoint before submitting.');
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+
+      fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+        .then(response => {
+          showSuccess();
+          form.reset();
+        })
+        .catch(err => {
+          console.warn('Fetch failed, attempting fallback submission:', err);
+          // fallback: create and submit a hidden form (no promise/confirmation)
+          const hiddenForm = document.createElement('form');
+          hiddenForm.action = scriptURL;
+          hiddenForm.method = 'POST';
+          hiddenForm.style.display = 'none';
+          new FormData(form).forEach((value, key) => {
+            const inp = document.createElement('input');
+            inp.type = 'hidden';
+            inp.name = key;
+            inp.value = value;
+            hiddenForm.appendChild(inp);
+          });
+          document.body.appendChild(hiddenForm);
+          hiddenForm.submit();
+          showSuccess();
+          form.reset();
+        })
+        .finally(() => {
+          submitButton.disabled = false;
+          submitButton.textContent = 'Submit Feedback';
+        });
+    });
+  </script>
+
+</body>
+</html>
