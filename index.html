@@ -93,7 +93,8 @@
 <body>
 
   <div class="form-container">
-    <h1>Confidential Student Feedback Survey</h1>
+    <h1>BICT Y2</h1>
+    <h1>Confidential Student Feedback Survey on Semester's Progress</h1>
     <p>Your honest feedback helps us improve teaching and student engagement. No names or emails required — all responses are anonymous.</p>
 
   <form id="feedbackForm">
@@ -133,15 +134,21 @@
         </select>
       </div>
 
-      <!-- Q4 -->
+       <!--Q4-->
       <div class="question">
-        <label for="teaching_improvements">4. What changes or improvements would you suggest on teaching or course delivery?</label>
-        <textarea id="teaching_improvements" name="teaching_improvements" placeholder="Write your suggestions here..." required></textarea>
+        <label for="best_Lecturer">4. Overall Best Lecturer</label>
+        <textarea id="best_lecturer" class="best_lecturer" name="best_Lecturer" placeholder="Overall Best Lecturer..." required></textarea>
       </div>
 
       <!-- Q5 -->
       <div class="question">
-        <label for="rep_performance">5. Is the class representative helpful and performing duties effectively?</label>
+        <label for="teaching_improvements">5. What changes or improvements would you suggest on teaching or course delivery?</label>
+        <textarea id="teaching_improvements" name="teaching_improvements" placeholder="Write your suggestions here..." required></textarea>
+      </div>
+
+      <!-- Q6 -->
+      <div class="question">
+        <label for="rep_performance">6. Is the class representative helpful and performing duties effectively?</label>
         <select id="rep_performance" name="rep_performance" required>
           <option value="">-- Choose an option --</option>
           <option value="Excellent">Yes, doing an excellent job</option>
@@ -151,15 +158,15 @@
         </select>
       </div>
 
-      <!-- Q6 -->
+      <!-- Q7 -->
       <div class="question">
-        <label for="rep_improvement">6. What should the class representative improve on?</label>
+        <label for="rep_improvement">7. What should the class representative improve on?</label>
         <textarea id="rep_improvement" name="rep_improvement" placeholder="Your suggestions..." required></textarea>
       </div>
 
-      <!-- Q7 -->
+      <!-- Q8 -->
       <div class="question">
-        <label for="student_expectations">7. What do you personally expect to achieve by the end of this semester?</label>
+        <label for="student_expectations">8. What do you personally expect to achieve by the end of this semester?</label>
         <textarea id="student_expectations" name="student_expectations" placeholder="Your expectations..." required></textarea>
       </div>
 
@@ -230,3 +237,4 @@
 
 </body>
 </html>
+
